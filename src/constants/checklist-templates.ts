@@ -2,7 +2,7 @@ export const STOMA_SITE_CARE = [
   { description: "Trach care performed using sterile technique", displayOrder: 0, isRequired: true },
   { description: "Stoma cleansed and dried thoroughly", displayOrder: 1, isRequired: true },
   { description: "Dimethicone 1.3% cream applied", displayOrder: 2, isRequired: true },
-  { description: "Changed trach tie", displayOrder: 2, isRequired: true }
+  { description: "Changed trach tie", displayOrder: 3, isRequired: true }
 ];
 //isChecked
 export const STOMA_SITE_CONDITION = [
