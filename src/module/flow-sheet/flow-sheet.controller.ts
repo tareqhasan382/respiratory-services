@@ -13,6 +13,7 @@ import { UpdateFlowSheetDto } from './dto/update-flow-sheet.dto';
 import { Response } from 'express';
 import sendResponse from '../../utils/sendResponse';
 import { PrismaService } from '../../prisma/prisma.service';
+import { NewUpdateFlowSheetDto } from './dto/new-update-flow-sheet-dto';
 
 @Controller('flow-sheet')
 export class FlowSheetController {
@@ -64,7 +65,7 @@ export class FlowSheetController {
   }
 
   @Patch(':id')
-  async update(@Param('id') id: string, @Body() dto: any,@Res() res: Response) {
+  async update(@Param('id') id: string, @Body() dto: NewUpdateFlowSheetDto,@Res() res: Response) {
     const data = await this.flowSheetService.update(id, dto);
     return sendResponse(res, {
       statusCode: HttpStatus.OK,
