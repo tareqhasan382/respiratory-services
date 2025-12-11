@@ -19,8 +19,8 @@ model AlarmsParameters {
   head_of_bed Int? // Head of Bed (HOB)
   pmv         Int? // PMV (Passy-Muir)
 
-  status     Status          @default(Normal)
-  medication Medication_ENUM @default(Not_Given)
+  status     Status?          @default(Normal)
+  medication Medication_ENUM? @default(Not_Given)
 
   flowSheetId String    @unique
   flowSheet   FlowSheet @relation(fields: [flowSheetId], references: [id], onDelete: Cascade)

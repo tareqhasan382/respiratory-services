@@ -1,5 +1,31 @@
+enum modeEnum {
+  ACVC
+  SIMV
+  PSV
+  PCV
+  CPAP
+  ST
+  IVAPS
+  TRACHHME
+  COOLAEROSOLMIST
+}
+
 model VentSetting {
-  id String @id @default(uuid())
+  id   String    @id @default(uuid())
+  mode modeEnum?
+
+  pr        String?
+  vt        String?
+  ipap      String?
+  peep      String?
+  fio2      String?
+  ps        String?
+  i_time    String?
+  ie_ratio  String?
+  rise_time String?
+  i_trigger String?
+  h20_temp  String?
+  hob       String?
 
   tidalVolumeOrPressure Decimal? @db.Decimal(10, 2)
   iTimeSec              Decimal? @db.Decimal(5, 2)

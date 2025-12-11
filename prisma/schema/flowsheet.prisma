@@ -1,8 +1,27 @@
+enum PMVENUM {
+  ON
+  OFF
+}
+
+enum TrachCuffENUM {
+  INFLATED
+  DEFLATED
+  CUFFLESS
+}
+
+enum TrachCuffPressureEnum {
+  CMH2O
+  MLT
+}
+
 model FlowSheet {
   id String @id @default(uuid())
 
-  comments  String? @db.Text
-  signature String? @db.Text
+  comments            String?                @db.Text
+  signature           String?                @db.Text
+  pmv                 PMVENUM?
+  trach_cuff          TrachCuffENUM?
+  trach_cuff_pressure TrachCuffPressureEnum?
 
   patientCareAssignmentId String                @unique
   patientCareAssignment   PatientCareAssignment @relation(fields: [patientCareAssignmentId], references: [id], onDelete: Cascade)
@@ -21,6 +40,8 @@ model FlowSheet {
   measured_data       MeasuredData?
   alarms_parameters   AlarmsParameters?
   off_vent_monitoring OffVentMonitoring?
+  vital_signs         VitalSigns?
+  status              FlowSheetStatus?
 
   @@map("flow_sheets")
 }

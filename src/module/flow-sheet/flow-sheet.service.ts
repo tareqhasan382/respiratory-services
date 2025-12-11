@@ -20,6 +20,9 @@ export class FlowSheetService {
         alarms_parameters: true,
         vent_setting: true,
         vital_parameters: true,
+        vital_signs:true,
+        status: true,
+
       },});
   }
 
@@ -39,6 +42,8 @@ export class FlowSheetService {
         alarms_parameters: true,
         vent_setting: true,
         vital_parameters: true,
+        vital_signs:true,
+        status: true,
       }});
   }
   async findOne(id: string) {
@@ -57,6 +62,8 @@ export class FlowSheetService {
         alarms_parameters: true,
         vent_setting: true,
         vital_parameters: true,
+        vital_signs:true,
+        status: true,
       }});
   }
 
@@ -97,6 +104,8 @@ export class FlowSheetService {
         alarms_parameters,
         vent_setting,
         vital_parameters,
+        vital_signs,
+        status,
         ...flowSheetData
       } = updateFlowSheetDto;
 
@@ -110,6 +119,8 @@ export class FlowSheetService {
           alarms_parameters: true,
           vent_setting: true,
           vital_parameters: true,
+          vital_signs:true,
+          status: true,
         }
       });
 
@@ -173,7 +184,50 @@ export class FlowSheetService {
           }
         });
       }
-
+      if (vital_signs) {
+        await prisma.vitalSigns.upsert({
+          where: { id: vital_signs.id },
+          update: vital_signs,
+          create: {
+            ...vital_signs,
+            flowSheetId: id,
+            patientId: existingFlowSheet.patientId,
+          }
+        });
+      }
+      // if (vital_signs) {
+      //   console.log("vital_signs--------------->", vital_signs);
+      //   const existing = await prisma.vitalSigns.findUnique({ where: { id: vital_signs.id } });
+      //   const { id: incomingId, ...payload } = vital_signs;
+      //   if (existing) {
+      //     await prisma.vitalSigns.update({
+      //       where: { id: vital_signs.id },
+      //       data: payload,
+      //     });
+      //   }
+      // }
+      if (status) {
+        await prisma.flowSheetStatus.upsert({
+          where: { id: status.id },
+          update: status,
+          create: {
+            ...status,
+            flowSheetId: id,
+            patientId: existingFlowSheet.patientId,
+          }
+        });
+      }
+      // if (status) {
+      //   console.log("status--------------->", status);
+      //   const existing = await prisma.flowSheetStatus.findUnique({ where: { id: status.id } });
+      //   const { id: incomingId, ...payload } = status;
+      //   if (existing) {
+      //     await prisma.flowSheetStatus.update({
+      //       where: { id:status.id },
+      //       data: payload,
+      //     });
+      //   }
+      // }
       // Return the updated flow sheet with all relations
       return prisma.flowSheet.findUnique({
         where: { id },
@@ -183,6 +237,8 @@ export class FlowSheetService {
           alarms_parameters: true,
           vent_setting: true,
           vital_parameters: true,
+          vital_signs:true,
+          status: true,
         }
       });
     });

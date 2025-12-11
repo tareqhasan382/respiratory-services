@@ -1,6 +1,7 @@
 enum MonitoringMode {
   Trach_Cool_Aerosol_Mist
   Trach_HME
+  With_o2_bleed_in_lmin
 }
 
 model OffVentMonitoring {

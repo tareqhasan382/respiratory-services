@@ -102,6 +102,16 @@ export class PatientCareAssignmentService {
           flowSheetId: flowSheet.id,
         },
       });
+      const vitalSigns=await tx.vitalSigns.create({
+        data: {
+          flowSheetId: flowSheet.id,
+        },
+      })
+      const flowSheetStatus=await tx.flowSheetStatus.create({
+        data: {
+          flowSheetId: flowSheet.id,
+        },
+      })
 
       // 1) create parent Suction
       const suctionLog = await tx.suctionLog.create({

@@ -17,6 +17,8 @@ model MeasuredData {
   e_time Int?
   i_time Int?
 
+  ie_ratio Int?
+
   patientCareAssignmentId String?
   flowSheetId             String    @unique
   flowSheet               FlowSheet @relation(fields: [flowSheetId], references: [id], onDelete: Cascade)

@@ -113,6 +113,60 @@ export class UpdateAlarmsParametersDto {
 
 // Vent Setting Update DTO
 export class UpdateVentSettingDto {
+  @ApiProperty({ required: false, enum: ['ACVC', 'SIMV','PSV','PCV','CPAP','ST','IVAPS','TRACHHME','COOLAEROSOLMIST'] })
+  @IsOptional()
+  @IsString()
+  mode?: string;
+
+  @ApiProperty({ required: false, description: 'PR' })
+  @IsOptional()
+  pr?: string;
+
+  @ApiProperty({ required: false, description: 'VT' })
+  @IsOptional()
+  vt?: string;
+
+  @ApiProperty({ required: false, description: 'IPAP' })
+  @IsOptional()
+  ipap?: string;
+
+  @ApiProperty({ required: false, description: 'PEEP' })
+  @IsOptional()
+  peep?: string;
+
+  @ApiProperty({ required: false, description: 'FIO2' })
+  @IsOptional()
+  fio2?: string;
+
+  @ApiProperty({ required: false, description: 'PS' })
+  @IsOptional()
+  ps?: string;
+
+  @ApiProperty({ required: false, description: 'I:TIME' })
+  @IsOptional()
+  i_time?: string;
+
+  @ApiProperty({ required: false, description: 'IE:Ratio' })
+  @IsOptional()
+  ie_ratio?: string;
+
+  @ApiProperty({ required: false, description: 'Rise Time' })
+  @IsOptional()
+  rise_time?: string;
+
+  @ApiProperty({ required: false, description: 'I Trigger' })
+  @IsOptional()
+  i_trigger?: string;
+
+  @ApiProperty({ required: false, description: 'H2O Temp' })
+  @IsOptional()
+  h20_temp?: string;
+
+  @ApiProperty({ required: false, description: 'HOB' })
+  @IsOptional()
+  hob?: string;
+
+
   @ApiProperty({ required: false, description: 'Tidal volume or pressure' })
   @IsOptional()
   tidalVolumeOrPressure?: number;

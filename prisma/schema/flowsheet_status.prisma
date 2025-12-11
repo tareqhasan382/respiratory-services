@@ -1,0 +1,20 @@
+model FlowSheetStatus {
+  id          String   @id @default(uuid())
+  isTolerated Boolean? // Tolerated or Did notTolerate
+
+  vent  String?
+  t_hme String?
+  pmv   String?
+  wotv  String? // weaning off the vent
+  tcam  String? // Trach Cool Aerosol Mist
+
+  flowSheetId String    @unique
+  flowSheet   FlowSheet @relation(fields: [flowSheetId], references: [id], onDelete: Cascade)
+  patientId   String?
+  patient     Patient?  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  // Metadata
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("flowsheet_status")
+}

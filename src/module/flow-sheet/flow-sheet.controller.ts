@@ -64,7 +64,7 @@ export class FlowSheetController {
   }
 
   @Patch(':id')
-  async update(@Param('id') id: string, @Body() dto: UpdateFlowSheetDto,@Res() res: Response) {
+  async update(@Param('id') id: string, @Body() dto: any,@Res() res: Response) {
     const data = await this.flowSheetService.update(id, dto);
     return sendResponse(res, {
       statusCode: HttpStatus.OK,

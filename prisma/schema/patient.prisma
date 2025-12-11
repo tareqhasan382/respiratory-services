@@ -38,6 +38,8 @@ model Patient {
   shift_check_list       ShiftCheckList[]
   listOfEquipment        ListOfEquipment[]
   standardVitalRange     StandardVitalRange[]
+  vitalSigns             VitalSigns[]
+  flowSheetStatus        FlowSheetStatus[]
 
   @@map("patients")
 }

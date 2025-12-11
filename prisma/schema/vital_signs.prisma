@@ -1,0 +1,17 @@
+model VitalSigns {
+  id String @id @default(uuid())
+
+  sp_o2 Int?
+  pr    Int?
+  hr    Int?
+
+  flowSheetId String    @unique
+  flowSheet   FlowSheet @relation(fields: [flowSheetId], references: [id], onDelete: Cascade)
+  patientId   String?
+  patient     Patient?  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("vital_signs")
+}
