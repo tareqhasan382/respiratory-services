@@ -6,6 +6,9 @@ model MeasuredData {
   pmean_cmh_2_o Int?
   leak_cmh_2_o  Int?
 
+  fi_o_2    Int?
+  rise_time String?
+
   mve_l_min  Decimal? @db.Decimal(5, 2)
   vte_ml     Int?
   total_rate Int?

@@ -22,6 +22,16 @@ export class CreateMeasuredDatumDto {
   @IsInt()
   leak_cmh_2_o?: number;
 
+  @ApiProperty({ required: false, description: 'FIO2' })
+  @IsOptional()
+  @IsInt()
+  fi_o_2?: number;
+
+  @ApiProperty({ required: false, description: 'Rise Time' })
+  @IsOptional()
+  @IsInt()
+  rise_time?: string;
+
   @ApiProperty({ required: false, description: 'Minute volume in L/min', type: Number })
   @IsOptional()
   @IsNumber()
