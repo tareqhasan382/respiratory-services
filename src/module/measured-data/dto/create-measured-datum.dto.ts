@@ -29,7 +29,7 @@ export class CreateMeasuredDatumDto {
 
   @ApiProperty({ required: false, description: 'Rise Time' })
   @IsOptional()
-  @IsInt()
+  @IsString()
   rise_time?: string;
 
   @ApiProperty({ required: false, description: 'Minute volume in L/min', type: Number })

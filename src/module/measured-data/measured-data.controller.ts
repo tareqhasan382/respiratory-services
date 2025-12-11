@@ -45,7 +45,16 @@ export class MeasuredDataController {
       data,
     })
   }
-
+  @Get('patientCareAssignmentId/:id')
+  async patientCareAssignmentById(@Param('id') id: string, @Res() res: Response) {
+    const data = await this.measuredDataService.patientCareAssignmentById(id);
+    return sendResponse(res, {
+      statusCode: HttpStatus.OK,
+      success: true,
+      message: 'measuredDatum retrieve successfully.',
+      data,
+    });
+  }
   @Patch(':id')
   async update(@Param('id') id: string, @Body() updateMeasuredDatumDto: UpdateMeasuredDatumDto, @Res() res: Response) {
     const data = await this.measuredDataService.update(id, updateMeasuredDatumDto);

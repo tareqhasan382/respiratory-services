@@ -76,6 +76,7 @@ export class PatientCareAssignmentService {
 
       const measuredData = await tx.measuredData.create({
         data: {
+          patientCareAssignmentId: assignment.id,
           patientId: dto.patientId,
           flowSheetId: flowSheet.id,
         },
