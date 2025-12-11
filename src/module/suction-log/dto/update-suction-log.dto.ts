@@ -22,7 +22,9 @@ export enum ColorSecretionsDescription {
   CLEAR = 'CLEAR',
   WHITE = 'WHITE',
   YELLOW = 'YELLOW',
-  BLOODY = 'BLOODY'
+  BLOODY = 'BLOODY',
+  GREEN = 'GREEN',
+  PINK_TINGED = 'PINK_TINGED'
 }
 
 export enum ConsistencySecretionsDescription {
