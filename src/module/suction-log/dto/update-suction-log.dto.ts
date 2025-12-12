@@ -36,7 +36,10 @@ export enum ConsistencySecretionsDescription {
 export enum AmountSecretionsDescription {
   SMALL = 'SMALL',
   MODERATE = 'MODERATE',
-  LARGE = 'LARGE'
+  LARGE = 'LARGE',
+  SCANT = 'SCANT',
+  COPIOUS = 'COPIOUS'
+
 }
 
 // Create DTOs
