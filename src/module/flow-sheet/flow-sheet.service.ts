@@ -1,11 +1,13 @@
-import { Injectable, NotFoundException, BadRequestException,ConflictException,InternalServerErrorException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException,ConflictException,InternalServerErrorException,Logger } from '@nestjs/common';
 import { CreateFlowSheetDto } from './dto/create-flow-sheet.dto';
 import { PrismaService } from '../../prisma/prisma.service';
 import { Response } from 'express';
 
 @Injectable()
 export class FlowSheetService {
-  constructor(private prisma: PrismaService) {}
+  private readonly logger = new Logger(FlowSheetService.name);
+
+  constructor(private readonly prisma: PrismaService) {}
 
   async create(createFlowSheetDto: CreateFlowSheetDto) {
     const data = await this.prisma.flowSheet.create({data: createFlowSheetDto});
@@ -85,6 +87,8 @@ export class FlowSheetService {
     if (!id) {
       throw new BadRequestException('ID is required');
     }
+try {
+
 
     // Check if flow sheet exists
     const existingFlowSheet = await this.prisma.flowSheet.findUnique({
@@ -242,6 +246,11 @@ export class FlowSheetService {
         }
       });
     });
+}catch(error) {
+  console.error("error------>", error);
+  this.logger?.error('Failed to update flowSheet', error);
+  throw new InternalServerErrorException(error);
+}
   }
   async remove(id: string) {
     if (!id) {
