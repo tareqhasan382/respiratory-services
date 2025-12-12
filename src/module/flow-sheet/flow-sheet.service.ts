@@ -190,7 +190,8 @@ try {
       }
       if (vital_signs) {
         await prisma.vitalSigns.upsert({
-          where: { id: vital_signs.id },
+          //where: { id: vital_signs.id },
+          where: { flowSheetId: id },
           update: vital_signs,
           create: {
             ...vital_signs,
@@ -212,7 +213,8 @@ try {
       // }
       if (status) {
         await prisma.flowSheetStatus.upsert({
-          where: { id: status.id },
+         // where: { id: status.id },
+          where: { flowSheetId: id },
           update: status,
           create: {
             ...status,
