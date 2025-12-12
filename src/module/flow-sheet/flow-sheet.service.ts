@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, BadRequestException,ConflictException,In
 import { CreateFlowSheetDto } from './dto/create-flow-sheet.dto';
 import { PrismaService } from '../../prisma/prisma.service';
 import { Response } from 'express';
+import { TrachType, VentMode } from '@prisma/client';
 
 @Injectable()
 export class FlowSheetService {
@@ -87,9 +88,43 @@ export class FlowSheetService {
     if (!id) {
       throw new BadRequestException('ID is required');
     }
-    // if(updateFlowSheetDto?.measured_data){
-    //
-    // }
+    if (updateFlowSheetDto?.measured_data) {
+      const { fi_o_2, rise_time } = updateFlowSheetDto.measured_data;
+
+      // Validate fi_o_2 must be integer (nullable)
+      if (fi_o_2 !== undefined && fi_o_2 !== null) {
+        const n = Number(fi_o_2);
+        if (!Number.isInteger(n)) {
+          throw new BadRequestException(`fi_o_2 must be an integer`);
+        }
+        updateFlowSheetDto.measured_data.fi_o_2 = n;
+      }
+
+      // Validate rise_time must be string (nullable)
+      if (rise_time !== undefined && rise_time !== null) {
+        if (typeof rise_time !== 'string') {
+          throw new BadRequestException(`rise_time must be a string`);
+        }
+        updateFlowSheetDto.measured_data.rise_time = rise_time;
+      }
+    }
+    if (updateFlowSheetDto?.vital_parameters) {
+      const { ventMode, trachType } = updateFlowSheetDto?.vital_parameters;
+
+      // Helper to check enum
+      const validateEnum = (value: string, enumObj: any, fieldName: string) => {
+        if (value === undefined || value === null) return;
+        if (!Object.values(enumObj).includes(value)) {
+          throw new BadRequestException(
+            `${fieldName} invalid. Allowed values: ${Object.values(enumObj).join(', ')}`
+          );
+        }
+      };
+
+      // Validate enums
+      validateEnum(ventMode, VentMode, 'ventMode');
+      validateEnum(trachType, TrachType, 'trachType');
+    }
 try {
 
 
