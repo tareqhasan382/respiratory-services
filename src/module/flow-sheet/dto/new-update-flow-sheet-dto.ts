@@ -5,9 +5,11 @@ import {
   IsUUID,
   IsNumber,
   IsBoolean,
+  IsInt,
+  IsEnum,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-
+import { VentMode, TrachType } from '@prisma/client';
 // ========================
 // Vital Signs DTO
 // ========================
@@ -83,9 +85,11 @@ class MeasuredDataDto {
   @IsOptional() @IsNumber() peep_cmh_2_o?: number;
   @IsOptional() @IsNumber() pmean_cmh_2_o?: number;
   @IsOptional() @IsNumber() leak_cmh_2_o?: number;
-  @IsOptional() @IsNumber() fi_o_2?: number;
+  // @IsOptional() @IsNumber() fi_o_2?: number;
+  @IsOptional() @Type(() => Number) @IsInt() fi_o_2?: number;
+  @IsOptional() @Type(() => String) @IsString() rise_time?: string;
 
-  @IsOptional() @IsString() rise_time?: string;
+  //@IsOptional() @IsString() rise_time?: string;
   @IsOptional() @IsNumber() mve_l_min?: number;
   @IsOptional() @IsNumber() vte_ml?: number;
   @IsOptional() @IsNumber() total_rate?: number;
@@ -140,8 +144,10 @@ class VitalParametersDto {
   @IsOptional() @IsNumber() rrBPM?: number;
   @IsOptional() @IsNumber() spO2Pct?: number;
 
-  @IsOptional() @IsString() ventMode?: string;
-  @IsOptional() @IsString() trachType?: string;
+  // @IsOptional() @IsString() ventMode?: string;
+  // @IsOptional() @IsString() trachType?: string;
+  @IsOptional() @IsEnum(VentMode) ventMode?: VentMode;
+  @IsOptional() @IsEnum(TrachType) trachType?: TrachType;
   @IsOptional() @IsString() trachSize?: string | null;
 }
 

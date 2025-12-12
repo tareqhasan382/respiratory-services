@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional, IsString, ValidateNested } from 'class-validator';
+import { IsInt, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 
 
@@ -72,6 +72,11 @@ export class UpdateMeasuredDataDto {
   @ApiProperty({ required: false, description: 'Inspiratory time' })
   @IsOptional()
   i_time?: number;
+  @ApiProperty({ required: false, description: 'Inspiratory time' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  fi_o_2?: number;
 }
 
 // Alarms Parameters Update DTO
