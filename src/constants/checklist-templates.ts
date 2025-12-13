@@ -22,7 +22,7 @@ export const RESPIRATORY_EQUIPMENT_TEMPLATE = [
   { description: "Empty and clean suction canister", displayOrder: 0, isRequired: true },
   { description: "Air dry and clean H₂O chamber", displayOrder: 1, isRequired: true },
   { description: "Portable suction machine checked", displayOrder: 2, isRequired: true },
-  { description: "Ambo Bag To Ambu Bag", displayOrder: 3, isRequired: true },
+  { description: "Ambu Bag", displayOrder: 3, isRequired: true },
   { description: "Spare trach and obturator available", displayOrder: 4, isRequired: true },
   { description: "Vent battery charged", displayOrder: 5, isRequired: true },
   { description: "Backup vent ready", displayOrder: 6, isRequired: true },
