@@ -1,5 +1,6 @@
-import { IsOptional, IsString } from 'class-validator';
+import { IsInt, IsOptional, IsString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 
 export class CreateFlowSheetDto {
   @ApiProperty({ description: 'write notes/comments here', example: 'notes/comments' })
@@ -20,6 +21,11 @@ export class CreateFlowSheetDto {
 
   @IsString()
   patientCareAssignmentId: string;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  cmh20?: number;
 
   // @IsOptional()
   // @IsArray()

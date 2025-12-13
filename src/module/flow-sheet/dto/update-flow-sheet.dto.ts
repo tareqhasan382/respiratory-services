@@ -266,6 +266,11 @@ export class UpdateFlowSheetDto {
   @IsString()
   comments?: string;
 
+  @ApiProperty({ required: false, description: 'Trach Cuff Pressure value......cmH2O' })
+  @IsOptional()
+  @IsInt()
+  cmh20?: number;
+
   @ApiProperty({ required: false, description: 'Signature' })
   @IsOptional()
   @IsString()

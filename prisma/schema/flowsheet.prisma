@@ -22,6 +22,7 @@ model FlowSheet {
   pmv                 PMVENUM?
   trach_cuff          TrachCuffENUM?
   trach_cuff_pressure TrachCuffPressureEnum?
+  cmh20               Int?
 
   patientCareAssignmentId String                @unique
   patientCareAssignment   PatientCareAssignment @relation(fields: [patientCareAssignmentId], references: [id], onDelete: Cascade)

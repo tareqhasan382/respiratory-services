@@ -10,6 +10,7 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { VentMode, TrachType } from '@prisma/client';
+import { ApiProperty } from '@nestjs/swagger';
 // ========================
 // Vital Signs DTO
 // ========================
@@ -160,7 +161,11 @@ export class NewUpdateFlowSheetDto {
   @IsOptional() @IsString() pmv?: string;
   @IsOptional() @IsString() trach_cuff?: string;
   @IsOptional() @IsString() trach_cuff_pressure?: string;
-
+  // @IsOptional() @IsInt() cmh20?: number;
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  cmh20?: number;
   @IsOptional()
   @Type(() => VitalSignsDto)
   vital_signs?: VitalSignsDto;
