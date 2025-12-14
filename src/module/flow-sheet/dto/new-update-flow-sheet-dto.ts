@@ -38,9 +38,9 @@ class StatusDto {
   @IsUUID()
   id: string;
 
-  @IsOptional()
-  @IsBoolean()
-  isTolerated?: boolean | null;
+  // @IsOptional()
+  // @IsBoolean()
+  // isTolerated?: boolean | null;
 
   @IsOptional()
   @IsString()
