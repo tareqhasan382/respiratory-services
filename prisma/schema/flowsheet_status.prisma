@@ -1,6 +1,6 @@
 model FlowSheetStatus {
-  id          String   @id @default(uuid())
-  isTolerated Boolean? // Tolerated or Did notTolerate
+  id String @id @default(uuid())
+  //isTolerated Boolean? // Tolerated or Did notTolerate
 
   vent  String? @db.VarChar(50)
   t_hme String? @db.VarChar(50)
