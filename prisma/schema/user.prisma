@@ -14,6 +14,7 @@ enum UserRole {
   LAB_TECHNICIAN
   MODERATOR
   USER
+  RESPIRATORY_THERAPIST
 }
 
 model User {

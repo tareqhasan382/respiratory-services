@@ -2,11 +2,11 @@ model FlowSheetStatus {
   id          String   @id @default(uuid())
   isTolerated Boolean? // Tolerated or Did notTolerate
 
-  vent  String?
-  t_hme String?
-  pmv   String?
-  wotv  String? // weaning off the vent
-  tcam  String? // Trach Cool Aerosol Mist
+  vent  String? @db.VarChar(50)
+  t_hme String? @db.VarChar(50)
+  pmv   String? @db.VarChar(50)
+  wotv  String? @db.VarChar(50)
+  tcam  String? @db.VarChar(50)
 
   flowSheetId String    @unique
   flowSheet   FlowSheet @relation(fields: [flowSheetId], references: [id], onDelete: Cascade)
